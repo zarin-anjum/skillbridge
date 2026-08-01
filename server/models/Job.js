@@ -7,12 +7,12 @@ const jobSchema = new mongoose.Schema(
 
     title: { type: String, required: true },
     description: { type: String, required: true },
-    domain: { type: String, required: true }, // e.g. Web Dev, Data, Backend
+    domain: { type: String, required: true }, 
     location: { type: String, required: true },
     requiredSkills: { type: [String], required: true },
     deadline: { type: Date, required: true },
 
-    isOpen: { type: Boolean, default: true }, // false = closed listing
+    isOpen: { type: Boolean, default: true }, 
   },
   { timestamps: true }
 )

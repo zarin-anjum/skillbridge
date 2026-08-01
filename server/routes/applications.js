@@ -6,8 +6,8 @@ import { verifyToken } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// ── Skill Gap Analyzer ──────────────────────────────────────────
-// GET /api/applications/gap/:jobId — analyze gap for logged-in student
+// ── Skill Gap Analyzer 
+// GET /api/applications/gap/:jobId
 router.get("/gap/:jobId", verifyToken, async (req, res) => {
   try {
     const student = await User.findOne({ uid: req.user.uid });
@@ -46,8 +46,7 @@ router.get("/gap/:jobId", verifyToken, async (req, res) => {
   }
 });
 
-// ── Applications ────────────────────────────────────────────────
-
+// ── Applications
 // POST /api/applications — student submits application
 router.post("/", verifyToken, async (req, res) => {
   try {
@@ -61,8 +60,6 @@ router.post("/", verifyToken, async (req, res) => {
     if (!job.isOpen)
       return res.status(400).json({ message: "This listing is closed" });
 
-    
-    // Calculate skill gap on apply
     const studentSkills = student.skills.map((s) => s.toLowerCase());
     const requiredSkills = job.requiredSkills.map((s) => s.toLowerCase());
 
@@ -104,7 +101,7 @@ router.post("/", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/applications/my — student sees their own applications
+// GET /api/applications/my
 router.get("/my", verifyToken, async (req, res) => {
   try {
     const student = await User.findOne({ uid: req.user.uid });
@@ -117,7 +114,7 @@ router.get("/my", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/applications/company — all applicants for this company
+// GET /api/applications/company
 router.get("/company", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -139,7 +136,7 @@ router.get("/company", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/applications/job/:jobId — company sees applicants for a listing
+// GET /api/applications/job/:jobId
 router.get("/job/:jobId", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -160,7 +157,7 @@ router.get("/job/:jobId", verifyToken, async (req, res) => {
   }
 });
 
-// PUT /api/applications/:id/status — company updates application status
+// PUT /api/applications/:id/status
 router.put("/:id/status", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -181,7 +178,7 @@ router.put("/:id/status", verifyToken, async (req, res) => {
   }
 });
 
-// DELETE /api/applications/:id — student withdraws application
+// DELETE /api/applications/:id
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
     const student = await User.findOne({ uid: req.user.uid });

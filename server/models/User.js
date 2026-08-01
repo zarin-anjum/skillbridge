@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema(
     industry: { type: String },
     website: { type: String },
     contactPerson: { type: String },
-    isVerified: { type: Boolean, default: false }, // faculty approves company
+    isVerified: { type: Boolean, default: false },
 
     // Faculty endorsements received (students only)
     endorsements: [

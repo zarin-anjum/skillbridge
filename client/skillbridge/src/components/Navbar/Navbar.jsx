@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { GraduationCap, Sun, Moon, Menu, X, Bell } from "lucide-react";
+import { GraduationCap, Sun, Moon, Menu, X } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
 import { useAuth } from "../../context/AuthContext";
@@ -104,12 +104,6 @@ const Navbar = () => {
 
         {/* Right side */}
         <div className="hidden items-center gap-1 md:flex">
-          {(role === "student" || role === "company") && (
-            <button className="rounded-full p-1.5 text-gray-500 hover:bg-purple-50 hover:text-purple-600 dark:text-gray-400 dark:hover:bg-purple-900/20 dark:hover:text-purple-400">
-              <Bell className="h-4.5 w-4.5" />
-            </button>
-          )}
-
           <button
             onClick={toggleTheme}
             className="rounded-full p-1.5 text-gray-500 hover:bg-purple-50 hover:text-purple-600 dark:text-gray-400 dark:hover:bg-purple-900/20 dark:hover:text-purple-400"

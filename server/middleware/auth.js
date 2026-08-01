@@ -11,14 +11,13 @@ const verifyToken = async (req, res, next) => {
 
   try {
     const decoded = await adminAuth.verifyIdToken(token)
-    req.user = decoded // { uid, email, ... }
+    req.user = decoded 
     next()
   } catch (error) {
     return res.status(401).json({ message: 'Unauthorized — invalid token' })
   }
 }
 
-// Middleware to restrict access by role
 const requireRole = (...roles) => {
   return (req, res, next) => {
     if (!req.userProfile || !roles.includes(req.userProfile.role)) {

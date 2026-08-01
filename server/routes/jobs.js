@@ -6,7 +6,7 @@ import Application from "../models/Application.js";
 
 const router = express.Router();
 
-// GET /api/jobs — get all open listings (public)
+// GET /api/jobs — get all open listings
 router.get("/", async (req, res) => {
   try {
     const { domain, search } = req.query;
@@ -22,7 +22,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET /api/jobs/company — logged-in company's listings
+// GET /api/jobs/company
 router.get("/company", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -47,7 +47,7 @@ router.get("/company", verifyToken, async (req, res) => {
   }
 });
 
-// GET /api/jobs/:id — get single listing (public)
+// GET /api/jobs/:id
 router.get("/:id", async (req, res) => {
   try {
     const job = await Job.findById(req.params.id);
@@ -58,7 +58,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// POST /api/jobs — create listing (company only)
+// POST /api/jobs
 router.post("/", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -85,7 +85,7 @@ router.post("/", verifyToken, async (req, res) => {
   }
 });
 
-// PUT /api/jobs/:id — edit listing (company only)
+// PUT /api/jobs/:id
 router.put("/:id", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });
@@ -107,7 +107,7 @@ router.put("/:id", verifyToken, async (req, res) => {
   }
 });
 
-// DELETE /api/jobs/:id — close/delete listing (company only)
+// DELETE /api/jobs/:id
 router.delete("/:id", verifyToken, async (req, res) => {
   try {
     const company = await User.findOne({ uid: req.user.uid });

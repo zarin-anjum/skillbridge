@@ -12,16 +12,14 @@ const applicationSchema = new mongoose.Schema(
       default: 'pending',
     },
 
-    // Skill gap snapshot at time of application
     matchScore: { type: Number },
     missingSkills: { type: [String], default: [] },
 
-    feedback: { type: String }, // optional rejection/acceptance note from company
+    feedback: { type: String }, 
   },
   { timestamps: true }
 )
 
-// One application per student per job
 applicationSchema.index({ jobId: 1, studentId: 1 }, { unique: true })
 
 const Application = mongoose.model('Application', applicationSchema)

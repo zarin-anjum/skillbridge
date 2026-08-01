@@ -24,7 +24,7 @@ const verifyFaculty = async (req, res, next) => {
   }
 };
 
-// POST /api/users/register — save user profile after Firebase registration
+// POST /api/users/register
 router.post('/register', verifyToken, async (req, res) => {
   try {
     const { role, fullName, university, department, idNumber,
@@ -60,7 +60,7 @@ router.get('/me', verifyToken, async (req, res) => {
   }
 })
 
-// PUT /api/users/me — update profile (skills, CV, etc.)
+// PUT /api/users/me — update profile
 router.put('/me', verifyToken, async (req, res) => {
   try {
     const updates = req.body

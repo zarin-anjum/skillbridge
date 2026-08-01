@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase";
+import { useAuth } from '../../context/AuthContext'
 
 const ROLES = [
   { value: "student", label: "Student", icon: GraduationCap },
@@ -26,6 +27,7 @@ const Register = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { refreshProfile } = useAuth()
 
   const [form, setForm] = useState({
     email: "",
@@ -95,7 +97,8 @@ const Register = () => {
         }),
       });
 
-      await redirectByRole(userCredential.user);
+      await refreshProfile()
+      navigate('/')
     } catch (err) {
       if (err.code === "auth/email-already-in-use")
         setError("This email is already registered.");

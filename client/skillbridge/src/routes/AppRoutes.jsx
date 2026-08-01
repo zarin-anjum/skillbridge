@@ -16,6 +16,7 @@ import CompanyDashboard from "../pages/Dashboard/company/CompanyDashboard";
 import PostListing from "../pages/Dashboard/company/PostListing";
 import MyListings from "../pages/dashboard/company/MyListings";
 import ApplicantManager from "../pages/Dashboard/company/ApplicantManager";
+import EditListing from "../pages/Dashboard/company/EditListing";
 
 import FacultyDashboard from "../pages/Dashboard/faculty/FacultyDashboard";
 import StudentDirectory from "../pages/Dashboard/faculty/StudentDirectory";
@@ -80,6 +81,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute allowedRoles={["company"]}>
             <PostListing />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/company/listings/:id/edit"
+        element={
+          <ProtectedRoute allowedRoles={["company"]}>
+            <EditListing />
           </ProtectedRoute>
         }
       />

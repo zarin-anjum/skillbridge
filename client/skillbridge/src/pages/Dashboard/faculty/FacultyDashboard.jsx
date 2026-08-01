@@ -67,7 +67,6 @@ const FacultyDashboard = () => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <div className="mx-auto max-w-6xl px-4 py-8">
-        {/* ── Header ── */}
         <div className="mb-8 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -79,7 +78,6 @@ const FacultyDashboard = () => {
           </div>
         </div>
 
-        {/* ── Stat Cards ── */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
